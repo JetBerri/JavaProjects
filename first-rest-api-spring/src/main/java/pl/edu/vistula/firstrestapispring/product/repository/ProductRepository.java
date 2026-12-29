@@ -3,7 +3,9 @@ package pl.edu.vistula.firstrestapispring.product.repository;
 import org.springframework.stereotype.Repository;
 import pl.edu.vistula.firstrestapispring.product.domain.Product;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -31,5 +33,9 @@ public class ProductRepository {
 
     public Optional<Product> findById(Long id) {
         return Optional.ofNullable(map.get(id));
+    }
+
+    public List<Product> findAll() {
+        return new ArrayList<>(map.values());
     }
 }
